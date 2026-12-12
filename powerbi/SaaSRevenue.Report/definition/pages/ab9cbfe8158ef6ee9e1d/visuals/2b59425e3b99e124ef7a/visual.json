@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "2b59425e3b99e124ef7a",
+  "position": {
+    "x": 250,
+    "y": 410,
+    "z": 8000,
+    "height": 280,
+    "width": 995,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscriptions"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Subscriptions.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscriptions"
+                    }
+                  },
+                  "Property": "NRR"
+                }
+              },
+              "queryRef": "Subscriptions.NRR",
+              "nativeQueryRef": "NRR",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscriptions"
+                    }
+                  },
+                  "Property": "GRR"
+                }
+              },
+              "queryRef": "Subscriptions.GRR",
+              "nativeQueryRef": "GRR",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscriptions"
+                    }
+                  },
+                  "Property": "Logo churn"
+                }
+              },
+              "queryRef": "Subscriptions.Logo churn",
+              "nativeQueryRef": "Logo churn",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Subscriptions"
+                    }
+                  },
+                  "Property": "Revenue churn"
+                }
+              },
+              "queryRef": "Subscriptions.Revenue churn",
+              "nativeQueryRef": "Revenue churn",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Retention and churn'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

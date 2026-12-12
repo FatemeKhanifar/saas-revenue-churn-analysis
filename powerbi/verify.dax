@@ -1,0 +1,2 @@
+EVALUATE ROW("MRR", [Closing MRR], "ARR", [ARR], "Paid accounts", [Paid accounts])
+EVALUATE CALCULATETABLE(ROW("Retention at start",[Active retention]),Cohorts[Months since start]=0)

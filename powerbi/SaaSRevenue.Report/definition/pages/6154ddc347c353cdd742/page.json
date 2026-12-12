@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "6154ddc347c353cdd742",
+  "displayName": "MRR movements",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

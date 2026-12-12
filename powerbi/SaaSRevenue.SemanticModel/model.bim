@@ -1,0 +1,244 @@
+{
+  "name": "SaaSRevenue",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Subscriptions",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "dateTime",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Opening value",
+            "dataType": "decimal",
+            "sourceColumn": "Opening value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Closing value",
+            "dataType": "decimal",
+            "sourceColumn": "Closing value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "New value",
+            "dataType": "decimal",
+            "sourceColumn": "New value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Reactivated value",
+            "dataType": "decimal",
+            "sourceColumn": "Reactivated value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Expansion value",
+            "dataType": "decimal",
+            "sourceColumn": "Expansion value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Contraction value",
+            "dataType": "decimal",
+            "sourceColumn": "Contraction value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Churn value",
+            "dataType": "decimal",
+            "sourceColumn": "Churn value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Opening customers",
+            "dataType": "int64",
+            "sourceColumn": "Opening customers",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Closing customers",
+            "dataType": "int64",
+            "sourceColumn": "Closing customers",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Churned customers",
+            "dataType": "int64",
+            "sourceColumn": "Churned customers",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Subscriptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"tdexbtswEAbgVyk8K8WRvDuKa4COnToGGQLUg9EkKOL0/UsXFo8UjzLpQoAAyUDy0/r8i6Seng4WLD6AicdhOnx7/zx+/P44nY/xA3wFiCdjAq6voH2CiSd4nlbB308/H95ePn4dP+XvaUmju2N/vL28vn55/HM+vR/PZ/kfuyTa8WirUMidWzfPAxo8GauEFxwkvks23R9dkSQCWtLtHelOURELR7MdUInRZlbSCxbRMH5Jp/8Ir2CSx7zE23viUZERD0TP2zIOyvx5sqjklzZJxPKSv7ZZ5d6Ir3QSinGWdR5DXSOQAiQsxB4GqhOjHSjpBY+gOOuhvzqt8ApHTAxb6C9PNQArNiLCjqmzPCaEfxcx3tFkqhEKH1FBwzhSn0s8KzdQCyWXttC6P4iYBomTsgziFSWx8Y77GpSMaELIjbxiJDLIFHo6tKTzhEZJ3yIKZmC9qn6DWeERlNkSDs1A0Qa1/JJHUJA6K3QFijox31T5NZCwAJsVkEF/o0U8uZC3KChMghMshqEWxXug4ncO2tqecBhwYHG/hBfrb2it7iLjgHtKdL3NaIOYfX0DCk+GAoC9NboCRR1iZYQCSFh4RjfUowhEXsmvjUQGyY32KCqhz3pktL1yziOXcPMUgSh/1oy2XxYZ9j3Ri49f+bc2zZkKQkf+tRNRpXiOjd2GCYy0kVrVJ9KQEl/SJBDfUNfXscq9uXtOItaSLyeCm82JK4FLzSH9LUtUAiLfxl+mn2hD8vyS/qYlKP7uUlL7bUtIKpytuc1djixe641g9LFcvzlejjq6gRIfLBoQLwpJG29cCcMEBr0zjca4y+qbNcbtR+P0mYZGaCBVkZRoZUFn2fGY/okGLqtVBo/7qeB+Ktje5ixLONDcUxdIK7jNB6D9WGg/FmrubBaMimVrcrErFN4PhfdD4V1Qnv8C\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Month\", \"Segment\", \"Opening value\", \"Closing value\", \"New value\", \"Reactivated value\", \"Expansion value\", \"Contraction value\", \"Churn value\", \"Opening customers\", \"Closing customers\", \"Churned customers\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Month\", type date}, {\"Segment\", type text}, {\"Opening value\", Currency.Type}, {\"Closing value\", Currency.Type}, {\"New value\", Currency.Type}, {\"Reactivated value\", Currency.Type}, {\"Expansion value\", Currency.Type}, {\"Contraction value\", Currency.Type}, {\"Churn value\", Currency.Type}, {\"Opening customers\", Int64.Type}, {\"Closing customers\", Int64.Type}, {\"Churned customers\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Closing MRR",
+            "expression": "VAR Latest = MAX(Subscriptions[Month]) RETURN CALCULATE(SUM(Subscriptions[Closing value]), KEEPFILTERS(Subscriptions[Month] = Latest))",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ARR",
+            "expression": "12 * [Closing MRR]",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Paid accounts",
+            "expression": "VAR Latest = MAX(Subscriptions[Month]) RETURN CALCULATE(SUM(Subscriptions[Closing customers]), KEEPFILTERS(Subscriptions[Month] = Latest))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Logo churn",
+            "expression": "VAR Latest = MAX(Subscriptions[Month]) RETURN CALCULATE(DIVIDE(SUM(Subscriptions[Churned customers]),SUM(Subscriptions[Opening customers])), KEEPFILTERS(Subscriptions[Month] = Latest))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Revenue churn",
+            "expression": "VAR Latest = MAX(Subscriptions[Month]) RETURN CALCULATE(DIVIDE(SUM(Subscriptions[Churn value]),SUM(Subscriptions[Opening value])), KEEPFILTERS(Subscriptions[Month] = Latest))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NRR",
+            "expression": "VAR Latest = MAX(Subscriptions[Month]) RETURN CALCULATE(DIVIDE(SUM(Subscriptions[Opening value]) + SUM(Subscriptions[Expansion value]) - SUM(Subscriptions[Contraction value]) - SUM(Subscriptions[Churn value]), SUM(Subscriptions[Opening value])), KEEPFILTERS(Subscriptions[Month] = Latest))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "GRR",
+            "expression": "VAR Latest = MAX(Subscriptions[Month]) RETURN CALCULATE(DIVIDE(SUM(Subscriptions[Opening value]) - SUM(Subscriptions[Contraction value]) - SUM(Subscriptions[Churn value]), SUM(Subscriptions[Opening value])), KEEPFILTERS(Subscriptions[Month] = Latest))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "New MRR",
+            "expression": "SUM(Subscriptions[New value])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Reactivated MRR",
+            "expression": "SUM(Subscriptions[Reactivated value])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Expansion MRR",
+            "expression": "SUM(Subscriptions[Expansion value])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Contraction MRR",
+            "expression": "SUM(Subscriptions[Contraction value])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Churn MRR",
+            "expression": "SUM(Subscriptions[Churn value])",
+            "formatString": "#,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Cohorts",
+        "columns": [
+          {
+            "name": "First paid month",
+            "dataType": "string",
+            "sourceColumn": "First paid month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Months since start",
+            "dataType": "int64",
+            "sourceColumn": "Months since start",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cohort size",
+            "dataType": "int64",
+            "sourceColumn": "Cohort size",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Active customers",
+            "dataType": "int64",
+            "sourceColumn": "Active customers",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohorts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"bdTNbQMxDAXhXnJ2gJXIJaVagvTfRv5sIGt/gE5ze8OBPj7e5jHz/Rhvt+M21vf7vP1jA2yCBViCnb9sXFiB9S/LC1tgG2wcgkNwCoZgCp6CJfiyZ8L3hO8J3xO+J3zPh++6sAJrsAW2we6+n+AQnIIhmIJaM17mBNQG1AbUBtQG1AZSDqQcSDmQciDlUMqhlEMph1IOpRxKOWExYTFhMWExYTERaCLQRKCJQBOBpgJNBZoKNBVoKtATwk4IOyHshLATws6HsOPCCuxPWFzYAttgd2FPcAhOwXiGBTcFNwU3BTcFN4WYCjEVYirEVIipFFMpplJMDQ0NDQ0NDQ0NDY2fqfEzNX6mxs/U+JlaP1PrZ1pYvLB4YfHC4oXF67G4L6zAGmyBbbD74n9wY9zGuI1xG+M2xm2cc+OcG+fcOOd+Pec4Xnf8sAE2wQIswZ6P9MMKrMEeR/r8Ag==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"First paid month\", \"Months since start\", \"Cohort size\", \"Active customers\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"First paid month\", type text}, {\"Months since start\", Int64.Type}, {\"Cohort size\", Int64.Type}, {\"Active customers\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Active retention",
+            "expression": "DIVIDE(SUM(Cohorts[Active customers]),SUM(Cohorts[Cohort size]))",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
