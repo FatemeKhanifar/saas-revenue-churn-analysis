@@ -26,4 +26,4 @@ Developed on 12 December 2026 with AI assistance. [Persian interview guide](INTE
 
 Open [SaaSRevenue.pbip](powerbi/SaaSRevenue.pbip) in standard Power BI Desktop. Its three pages cover revenue and retention, movements, and cohorts. KPIs read the latest month in context. The source-controlled model embeds SQL Server aggregates, and the cohort page uses observed active retention at each cohort age.
 
-[The DAX verification query](powerbi/verify.dax) ran against the refreshed native tabular model and matched 18,349.00 MRR, 220,188.00 ARR, 151 paid accounts and 100% cohort retention at entry. Standard Desktop canvas rendering remains pending.
+[The DAX verification query](powerbi/verify.dax) ran in standard Power BI Desktop and matched 18,349.00 MRR, 220,188.00 ARR, 151 paid accounts and 100% cohort retention at entry. Desktop displayed the closing revenue and churn trends, the separate positive and negative MRR movement charts, and the cohort retention points.
