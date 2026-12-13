@@ -20,7 +20,7 @@ Get-ChildItem sql/*.sql | Sort-Object Name | ForEach-Object {
 
 SQL Server 2025 verified the MRR bridge at account and segment-month grain, five movement types, cohort bounds and effective-dated source interval reconciliation. June 2025 closed at 18,349.00 MRR, 220,188.00 ARR and 151 paid accounts. These figures describe the fictional fixture.
 
-Developed on 12 December 2026 with AI assistance. [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+Developed on 12 December 2026 with AI assistance.
 
 ## Power BI
 
